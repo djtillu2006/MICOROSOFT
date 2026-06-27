@@ -1,5 +1,0 @@
-{
-  "name": "Agentic Explanation Validator",
-  "description": "A multi-agent AI workflow that validates employee explanations for missing grocery items using Gemini 3.",
-  "requestFramePermissions": []
-}
