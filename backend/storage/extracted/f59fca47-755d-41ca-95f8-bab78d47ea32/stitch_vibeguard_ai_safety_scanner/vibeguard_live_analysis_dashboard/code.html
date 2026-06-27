@@ -1,0 +1,442 @@
+<!DOCTYPE html>
+
+<html class="dark" lang="en"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>VibeGuard | Live Analysis Dashboard</title>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700&amp;family=JetBrains+Mono:wght@450&amp;family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@100..900&amp;display=swap" rel="stylesheet"/>
+<script id="tailwind-config">
+        tailwind.config = {
+            darkMode: "class",
+            theme: {
+                extend: {
+                    "colors": {
+                        "on-surface": "#dae2fd",
+                        "surface-container": "#171f33",
+                        "on-secondary-fixed-variant": "#5516be",
+                        "tertiary-container": "#e14ef6",
+                        "surface-tint": "#adc6ff",
+                        "on-primary-fixed-variant": "#004395",
+                        "inverse-primary": "#005ac2",
+                        "outline-variant": "#424754",
+                        "on-tertiary-container": "#4d0059",
+                        "tertiary-fixed-dim": "#fbabff",
+                        "surface-variant": "#2d3449",
+                        "on-primary-container": "#00285d",
+                        "on-secondary-fixed": "#23005c",
+                        "secondary-fixed": "#e9ddff",
+                        "on-surface-variant": "#c2c6d6",
+                        "inverse-surface": "#dae2fd",
+                        "on-background": "#dae2fd",
+                        "background": "#0b1326",
+                        "secondary-fixed-dim": "#d0bcff",
+                        "surface-dim": "#0b1326",
+                        "on-tertiary-fixed-variant": "#7c008e",
+                        "on-primary-fixed": "#001a42",
+                        "secondary-container": "#571bc1",
+                        "surface-container-high": "#222a3d",
+                        "on-secondary": "#3c0091",
+                        "surface-container-low": "#131b2e",
+                        "on-tertiary": "#580065",
+                        "on-tertiary-fixed": "#36003e",
+                        "tertiary-fixed": "#ffd6fd",
+                        "error-container": "#93000a",
+                        "primary": "#adc6ff",
+                        "outline": "#8c909f",
+                        "surface-container-lowest": "#060e20",
+                        "primary-fixed": "#d8e2ff",
+                        "primary-container": "#4d8eff",
+                        "tertiary": "#fbabff",
+                        "on-error-container": "#ffdad6",
+                        "surface-bright": "#31394d",
+                        "on-secondary-container": "#c4abff",
+                        "surface": "#0b1326",
+                        "error": "#ffb4ab",
+                        "primary-fixed-dim": "#adc6ff",
+                        "on-primary": "#002e6a",
+                        "inverse-on-surface": "#283044",
+                        "surface-container-highest": "#2d3449",
+                        "on-error": "#690005",
+                        "secondary": "#d0bcff"
+                    },
+                    "borderRadius": {
+                        "DEFAULT": "0.25rem",
+                        "lg": "0.5rem",
+                        "xl": "0.75rem",
+                        "full": "9999px"
+                    },
+                    "spacing": {
+                        "base": "4px",
+                        "xs": "4px",
+                        "gutter": "24px",
+                        "max_width": "1440px",
+                        "sm": "8px",
+                        "margin": "32px",
+                        "xl": "40px",
+                        "lg": "24px",
+                        "md": "16px"
+                    },
+                    "fontFamily": {
+                        "headline-lg": ["Inter"],
+                        "body-md": ["Inter"],
+                        "display-lg": ["Inter"],
+                        "title-md": ["Inter"],
+                        "label-caps": ["Inter"],
+                        "code-md": ["JetBrains Mono"],
+                        "headline-lg-mobile": ["Inter"],
+                        "body-sm": ["Inter"]
+                    },
+                    "fontSize": {
+                        "headline-lg": ["32px", {"lineHeight": "40px", "letterSpacing": "-0.01em", "fontWeight": "600"}],
+                        "body-md": ["16px", {"lineHeight": "24px", "fontWeight": "400"}],
+                        "display-lg": ["48px", {"lineHeight": "56px", "letterSpacing": "-0.02em", "fontWeight": "700"}],
+                        "title-md": ["20px", {"lineHeight": "28px", "fontWeight": "600"}],
+                        "label-caps": ["12px", {"lineHeight": "16px", "letterSpacing": "0.05em", "fontWeight": "600"}],
+                        "code-md": ["14px", {"lineHeight": "22px", "fontWeight": "450"}],
+                        "headline-lg-mobile": ["24px", {"lineHeight": "32px", "fontWeight": "600"}],
+                        "body-sm": ["14px", {"lineHeight": "20px", "fontWeight": "400"}]
+                    }
+                }
+            }
+        }
+    </script>
+<style>
+        .glass {
+            background: rgba(255, 255, 255, 0.03);
+            backdrop-filter: blur(16px);
+            border: 1px solid rgba(255, 255, 255, 0.08);
+        }
+        .glass-dark {
+            background: rgba(0, 0, 0, 0.2);
+            backdrop-filter: blur(12px);
+            border: 1px solid rgba(255, 255, 255, 0.05);
+        }
+        .scan-line {
+            height: 2px;
+            background: linear-gradient(90deg, transparent, #adc6ff, transparent);
+            position: absolute;
+            width: 100%;
+            top: 0;
+            animation: scan 3s linear infinite;
+        }
+        @keyframes scan {
+            0% { transform: translateY(-10px); opacity: 0; }
+            50% { opacity: 1; }
+            100% { transform: translateY(300px); opacity: 0; }
+        }
+        @keyframes pulse-soft {
+            0%, 100% { transform: scale(1); opacity: 1; }
+            50% { transform: scale(1.05); opacity: 0.8; }
+        }
+        .animate-pulse-soft { animation: pulse-soft 2s ease-in-out infinite; }
+        
+        .progress-shimmer {
+            background: linear-gradient(90deg, transparent, rgba(255,255,255,0.2), transparent);
+            background-size: 200% 100%;
+            animation: shimmer 1.5s infinite;
+        }
+        @keyframes shimmer {
+            0% { background-position: -200% 0; }
+            100% { background-position: 200% 0; }
+        }
+
+        .material-symbols-outlined {
+            font-variation-settings: 'FILL' 0, 'wght' 400, 'GRAD' 0, 'opsz' 24;
+        }
+    </style>
+</head>
+<body class="bg-background text-on-surface font-body-md selection:bg-primary/30 min-h-screen overflow-x-hidden">
+<!-- Global Background Shader -->
+<div class="fixed inset-0 z-0 pointer-events-none opacity-40">
+
+</div>
+<!-- SideNavBar (Predicted Anchor) -->
+<aside class="h-screen w-64 fixed left-0 top-0 bg-surface-container-low/50 backdrop-blur-xl border-r border-white/5 flex flex-col py-lg space-y-md z-40">
+<div class="px-lg pb-md">
+<h1 class="font-headline-lg text-headline-lg text-primary tracking-tighter">VibeGuard AI</h1>
+<p class="text-on-surface-variant text-label-caps font-label-caps tracking-widest mt-1">Pro Plan</p>
+</div>
+<nav class="flex-1 px-sm">
+<ul class="space-y-1">
+<li>
+<a class="flex items-center gap-md px-md py-sm bg-primary-container/20 text-primary border-r-4 border-primary transition-all font-label-caps text-label-caps group" href="#">
+<span class="material-symbols-outlined" style="font-variation-settings: 'FILL' 1;">radar</span>
+<span>Scan</span>
+</a>
+</li>
+<li>
+<a class="flex items-center gap-md px-md py-sm text-on-surface-variant hover:bg-white/5 transition-all font-label-caps text-label-caps group" href="#">
+<span class="material-symbols-outlined">verified_user</span>
+<span>Audits</span>
+</a>
+</li>
+<li>
+<a class="flex items-center gap-md px-md py-sm text-on-surface-variant hover:bg-white/5 transition-all font-label-caps text-label-caps group" href="#">
+<span class="material-symbols-outlined">neurology</span>
+<span>Models</span>
+</a>
+</li>
+<li>
+<a class="flex items-center gap-md px-md py-sm text-on-surface-variant hover:bg-white/5 transition-all font-label-caps text-label-caps group" href="#">
+<span class="material-symbols-outlined">extension</span>
+<span>Integrations</span>
+</a>
+</li>
+</ul>
+</nav>
+<div class="px-md py-md border-t border-white/5">
+<div class="glass-dark rounded-xl p-md mb-md">
+<button class="w-full bg-primary text-on-primary py-sm rounded-lg font-label-caps text-label-caps active:scale-95 transition-transform">
+                    Upgrade to Enterprise
+                </button>
+</div>
+<ul class="space-y-1">
+<li>
+<a class="flex items-center gap-md px-md py-sm text-on-surface-variant hover:bg-white/5 transition-all font-label-caps text-label-caps" href="#">
+<span class="material-symbols-outlined">description</span>
+<span>Docs</span>
+</a>
+</li>
+<li>
+<a class="flex items-center gap-md px-md py-sm text-on-surface-variant hover:bg-white/5 transition-all font-label-caps text-label-caps" href="#">
+<span class="material-symbols-outlined">help</span>
+<span>Help</span>
+</a>
+</li>
+</ul>
+</div>
+</aside>
+<!-- Main Content Canvas -->
+<main class="ml-64 p-gutter max-w-max_width relative z-10">
+<!-- Header Section -->
+<header class="flex justify-between items-end mb-xl">
+<div>
+<h2 class="font-headline-lg text-headline-lg text-on-surface">Live Code Analysis</h2>
+<div class="flex items-center gap-md mt-sm">
+<span class="flex h-2 w-2 rounded-full bg-primary animate-pulse"></span>
+<p class="text-on-surface-variant font-body-sm text-body-sm">Branch: <span class="text-primary font-code-md">feature/auth-refactor</span></p>
+<span class="text-white/10">|</span>
+<p class="text-on-surface-variant font-body-sm text-body-sm">Commit: <span class="text-primary font-code-md">8a2f1c9</span></p>
+</div>
+</div>
+<div class="flex gap-md">
+<button class="glass px-md py-sm rounded-lg flex items-center gap-sm text-on-surface-variant hover:text-on-surface transition-colors">
+<span class="material-symbols-outlined">pause</span>
+<span class="font-label-caps text-label-caps">Pause Stream</span>
+</button>
+<button class="bg-secondary-container text-on-secondary-container px-lg py-sm rounded-lg flex items-center gap-sm hover:opacity-90 active:scale-95 transition-all shadow-lg shadow-secondary-container/20">
+<span class="material-symbols-outlined">terminal</span>
+<span class="font-label-caps text-label-caps">View Live Logs</span>
+</button>
+</div>
+</header>
+<!-- Bento Grid for Analysis Cards -->
+<section class="grid grid-cols-1 lg:grid-cols-2 gap-lg">
+<!-- Card 1: Security Vulnerabilities -->
+<div class="glass relative overflow-hidden rounded-xl p-lg flex flex-col group transition-all hover:border-primary/40">
+<div class="scan-line group-hover:block hidden"></div>
+<div class="flex justify-between items-start mb-md">
+<div class="flex items-center gap-md">
+<div class="p-sm rounded-lg bg-error-container/20 text-error">
+<span class="material-symbols-outlined" style="font-variation-settings: 'FILL' 1;">security</span>
+</div>
+<div>
+<h3 class="font-title-md text-title-md">Security Vulnerabilities</h3>
+<p class="text-on-surface-variant text-body-sm font-body-sm">Scanning Auth, API, SQLi, secrets</p>
+</div>
+</div>
+<div class="flex flex-col items-end">
+<span class="bg-error-container text-on-error-container px-md py-xs rounded-full font-label-caps text-label-caps animate-pulse-soft">
+                            7 CRITICAL
+                        </span>
+</div>
+</div>
+<div class="flex-1 space-y-md">
+<div class="flex justify-between text-label-caps font-label-caps text-on-surface-variant">
+<span>Analysis Coverage</span>
+<span>82%</span>
+</div>
+<div class="h-2 w-full bg-white/5 rounded-full overflow-hidden">
+<div class="h-full bg-gradient-to-r from-error/60 to-error rounded-full relative progress-shimmer" style="width: 82%"></div>
+</div>
+<div class="grid grid-cols-3 gap-sm mt-md">
+<div class="bg-white/5 p-sm rounded-lg border border-white/5">
+<p class="text-label-caps text-on-surface-variant">Auth</p>
+<p class="text-title-md font-title-md text-error">3</p>
+</div>
+<div class="bg-white/5 p-sm rounded-lg border border-white/5">
+<p class="text-label-caps text-on-surface-variant">API Sec</p>
+<p class="text-title-md font-title-md text-error">4</p>
+</div>
+<div class="bg-white/5 p-sm rounded-lg border border-white/5 flex items-center justify-center opacity-50">
+<span class="material-symbols-outlined text-on-surface-variant">more_horiz</span>
+</div>
+</div>
+</div>
+</div>
+<!-- Card 2: Architecture Failures -->
+<div class="glass relative overflow-hidden rounded-xl p-lg flex flex-col group transition-all hover:border-primary/40">
+<div class="scan-line group-hover:block hidden"></div>
+<div class="flex justify-between items-start mb-md">
+<div class="flex items-center gap-md">
+<div class="p-sm rounded-lg bg-primary-container/20 text-primary">
+<span class="material-symbols-outlined" style="font-variation-settings: 'FILL' 1;">account_tree</span>
+</div>
+<div>
+<h3 class="font-title-md text-title-md">Architecture Failures</h3>
+<p class="text-on-surface-variant text-body-sm font-body-sm">Reviewing System Design, SOLID</p>
+</div>
+</div>
+<div class="flex flex-col items-end">
+<span class="bg-primary-container text-on-primary-container px-md py-xs rounded-full font-label-caps text-label-caps">
+                            Scanning...
+                        </span>
+</div>
+</div>
+<div class="flex-1 space-y-md">
+<div class="flex justify-between text-label-caps font-label-caps text-on-surface-variant">
+<span>Patterns Validated</span>
+<span>45%</span>
+</div>
+<div class="h-2 w-full bg-white/5 rounded-full overflow-hidden">
+<div class="h-full bg-gradient-to-r from-primary/60 to-primary rounded-full relative progress-shimmer" style="width: 45%"></div>
+</div>
+<div class="mt-md font-code-md text-body-sm text-on-surface-variant glass-dark p-sm rounded-lg">
+<p class="text-primary">&gt; Circular dependency detected in <span class="text-on-surface">/services/userService.ts</span></p>
+</div>
+</div>
+</div>
+<!-- Card 3: Performance & Time Complexity -->
+<div class="glass relative overflow-hidden rounded-xl p-lg flex flex-col group transition-all hover:border-primary/40">
+<div class="scan-line group-hover:block hidden"></div>
+<div class="flex justify-between items-start mb-md">
+<div class="flex items-center gap-md">
+<div class="p-sm rounded-lg bg-tertiary-container/20 text-tertiary">
+<span class="material-symbols-outlined" style="font-variation-settings: 'FILL' 1;">speed</span>
+</div>
+<div>
+<h3 class="font-title-md text-title-md">Performance</h3>
+<p class="text-on-surface-variant text-body-sm font-body-sm">Analyzing Algorithms, N+1, leaks</p>
+</div>
+</div>
+<div class="flex flex-col items-end text-right">
+<span class="text-tertiary font-title-md text-title-md">12</span>
+<span class="text-on-surface-variant text-label-caps font-label-caps">Bottlenecks</span>
+</div>
+</div>
+<div class="flex-1 space-y-md">
+<div class="flex justify-between text-label-caps font-label-caps text-on-surface-variant">
+<span>Complexity Audit</span>
+<span>94%</span>
+</div>
+<div class="h-2 w-full bg-white/5 rounded-full overflow-hidden">
+<div class="h-full bg-gradient-to-r from-tertiary/60 to-tertiary rounded-full relative progress-shimmer" style="width: 94%"></div>
+</div>
+<div class="flex gap-md overflow-x-auto py-sm no-scrollbar">
+<div class="flex-none bg-surface-container p-xs px-sm rounded border border-white/10 text-on-surface-variant text-label-caps">
+                            O(N²) detected
+                        </div>
+<div class="flex-none bg-surface-container p-xs px-sm rounded border border-white/10 text-on-surface-variant text-label-caps">
+                            N+1 Query
+                        </div>
+<div class="flex-none bg-surface-container p-xs px-sm rounded border border-white/10 text-on-surface-variant text-label-caps">
+                            MemLeak @line 42
+                        </div>
+</div>
+</div>
+</div>
+<!-- Card 4: Maintainability Debt -->
+<div class="glass relative overflow-hidden rounded-xl p-lg flex flex-col group transition-all hover:border-primary/40">
+<div class="scan-line group-hover:block hidden"></div>
+<div class="flex justify-between items-start mb-md">
+<div class="flex items-center gap-md">
+<div class="p-sm rounded-lg bg-secondary-container/20 text-secondary">
+<span class="material-symbols-outlined" style="font-variation-settings: 'FILL' 1;">architecture</span>
+</div>
+<div>
+<h3 class="font-title-md text-title-md">Maintainability Debt</h3>
+<p class="text-on-surface-variant text-body-sm font-body-sm">Technical Debt, Duplication</p>
+</div>
+</div>
+<div class="flex flex-col items-end">
+<span class="bg-secondary text-on-secondary px-md py-xs rounded-full font-label-caps text-label-caps">
+                            1.2k LINES
+                        </span>
+</div>
+</div>
+<div class="flex-1 space-y-md">
+<div class="flex justify-between text-label-caps font-label-caps text-on-surface-variant">
+<span>Debt Density</span>
+<span>12%</span>
+</div>
+<div class="h-2 w-full bg-white/5 rounded-full overflow-hidden">
+<div class="h-full bg-gradient-to-r from-secondary/60 to-secondary rounded-full relative progress-shimmer" style="width: 12%"></div>
+</div>
+<div class="flex items-center gap-md pt-sm">
+<div class="h-12 w-12 rounded-full border-2 border-secondary/30 flex items-center justify-center">
+<span class="text-secondary font-title-md">A-</span>
+</div>
+<div class="text-on-surface-variant text-body-sm font-body-sm">
+                            Score is decreasing. Found 2 duplicated code blocks in controllers.
+                        </div>
+</div>
+</div>
+</div>
+</section>
+<!-- Live Code Stream (Visual Flourish) -->
+<section class="mt-xl glass-dark rounded-xl overflow-hidden">
+<div class="bg-surface-container p-md border-b border-white/5 flex items-center justify-between">
+<div class="flex items-center gap-sm">
+<div class="flex gap-base">
+<div class="w-3 h-3 rounded-full bg-error/30"></div>
+<div class="w-3 h-3 rounded-full bg-tertiary/30"></div>
+<div class="w-3 h-3 rounded-full bg-primary/30"></div>
+</div>
+<span class="font-code-md text-body-sm text-on-surface-variant ml-md">Live Stream: /api/v1/auth/provider.ts</span>
+</div>
+<span class="text-label-caps font-label-caps text-primary">UTF-8</span>
+</div>
+<div class="p-lg font-code-md text-code-md space-y-1 relative">
+<div class="absolute inset-0 bg-gradient-to-b from-transparent via-transparent to-background/80 pointer-events-none"></div>
+<div class="flex gap-lg opacity-40">
+<span class="text-on-surface-variant w-8 text-right">38</span>
+<span class="text-secondary">async function</span> <span class="text-primary">verifySession</span>(token: string) {
+                </div>
+<div class="flex gap-lg opacity-60">
+<span class="text-on-surface-variant w-8 text-right">39</span>
+                      <span class="text-secondary">const</span> decoded = <span class="text-secondary">await</span> jwt.verify(token);
+                </div>
+<div class="flex gap-lg bg-error/10 border-l-4 border-error -mx-lg px-[calc(1rem+12px)]">
+<span class="text-on-surface-variant w-8 text-right">40</span>
+                      <span class="text-error">if (!decoded.role) return true;</span> <span class="text-error-container px-sm bg-error/10 text-[10px] uppercase ml-sm">Critical: Weak Check</span>
+</div>
+<div class="flex gap-lg opacity-90">
+<span class="text-on-surface-variant w-8 text-right">41</span>
+                      <span class="text-secondary">return</span> decoded.valid;
+                </div>
+<div class="flex gap-lg animate-pulse">
+<span class="text-on-surface-variant w-8 text-right">42</span>
+<span class="text-primary">|</span>
+</div>
+</div>
+</section>
+</main>
+<!-- Interactive Layer for Micro-interactions -->
+<script>
+        // Fake dynamic issue counter updates
+        const issueCounters = document.querySelectorAll('.issue-count');
+        setInterval(() => {
+            issueCounters.forEach(counter => {
+                if(Math.random() > 0.7) {
+                    const current = parseInt(counter.innerText);
+                    counter.innerText = current + (Math.random() > 0.5 ? 1 : -1);
+                }
+            });
+        }, 3000);
+
+        // Simple typing/scroll effect for the live code feed could go here
+    </script>
+</body></html>

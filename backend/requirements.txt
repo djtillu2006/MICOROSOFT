@@ -1,0 +1,16 @@
+fastapi
+uvicorn[standard]
+sqlalchemy
+alembic
+psycopg2-binary
+pgvector
+pydantic
+pydantic-settings
+python-multipart
+python-dotenv
+aiofiles
+gitpython
+crewai
+crewai-tools
+langchain-groq
+pydantic>=2.0.0

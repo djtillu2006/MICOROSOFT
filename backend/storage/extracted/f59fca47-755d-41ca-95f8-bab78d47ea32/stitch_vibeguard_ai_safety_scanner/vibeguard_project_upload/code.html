@@ -1,0 +1,411 @@
+<!DOCTYPE html>
+
+<html class="dark" lang="en"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>Upload Project | VibeGuard AI</title>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700&amp;family=JetBrains+Mono:wght@450&amp;family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@100..900&amp;display=swap" rel="stylesheet"/>
+<style>
+    .material-symbols-outlined {
+      font-variation-settings: 'FILL' 0, 'wght' 400, 'GRAD' 0, 'opsz' 24;
+    }
+    .glass-panel {
+      background: rgba(255, 255, 255, 0.05);
+      backdrop-filter: blur(16px);
+      border: 1px solid rgba(255, 255, 255, 0.1);
+      box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.1);
+    }
+    .glass-panel-elevated {
+      background: rgba(255, 255, 255, 0.1);
+      backdrop-filter: blur(32px);
+      border: 1px solid rgba(255, 255, 255, 0.15);
+      box-shadow: 0 8px 32px rgba(59, 130, 246, 0.1);
+    }
+    .drag-active {
+      border-color: #adc6ff !important;
+      background: rgba(173, 198, 255, 0.08) !important;
+    }
+    body {
+      background-color: #0b1326;
+      color: #dae2fd;
+      overflow-x: hidden;
+    }
+    /* Custom scrollbar for a technical feel */
+    ::-webkit-scrollbar { width: 6px; }
+    ::-webkit-scrollbar-track { background: #0b1326; }
+    ::-webkit-scrollbar-thumb { background: #2d3449; border-radius: 10px; }
+  </style>
+</head>
+<body class="font-body-md text-body-md min-h-screen">
+<script id="tailwind-config">
+    tailwind.config = {
+      darkMode: "class",
+      theme: {
+        extend: {
+          "colors": {
+                  "on-surface": "#dae2fd",
+                  "surface-container": "#171f33",
+                  "on-secondary-fixed-variant": "#5516be",
+                  "tertiary-container": "#e14ef6",
+                  "surface-tint": "#adc6ff",
+                  "on-primary-fixed-variant": "#004395",
+                  "inverse-primary": "#005ac2",
+                  "outline-variant": "#424754",
+                  "on-tertiary-container": "#4d0059",
+                  "tertiary-fixed-dim": "#fbabff",
+                  "surface-variant": "#2d3449",
+                  "on-primary-container": "#00285d",
+                  "on-secondary-fixed": "#23005c",
+                  "secondary-fixed": "#e9ddff",
+                  "on-surface-variant": "#c2c6d6",
+                  "inverse-surface": "#dae2fd",
+                  "on-background": "#dae2fd",
+                  "background": "#0b1326",
+                  "secondary-fixed-dim": "#d0bcff",
+                  "surface-dim": "#0b1326",
+                  "on-tertiary-fixed-variant": "#7c008e",
+                  "on-primary-fixed": "#001a42",
+                  "secondary-container": "#571bc1",
+                  "surface-container-high": "#222a3d",
+                  "on-secondary": "#3c0091",
+                  "surface-container-low": "#131b2e",
+                  "on-tertiary": "#580065",
+                  "on-tertiary-fixed": "#36003e",
+                  "tertiary-fixed": "#ffd6fd",
+                  "error-container": "#93000a",
+                  "primary": "#adc6ff",
+                  "outline": "#8c909f",
+                  "surface-container-lowest": "#060e20",
+                  "primary-fixed": "#d8e2ff",
+                  "primary-container": "#4d8eff",
+                  "tertiary": "#fbabff",
+                  "on-error-container": "#ffdad6",
+                  "surface-bright": "#31394d",
+                  "on-secondary-container": "#c4abff",
+                  "surface": "#0b1326",
+                  "error": "#ffb4ab",
+                  "primary-fixed-dim": "#adc6ff",
+                  "on-primary": "#002e6a",
+                  "inverse-on-surface": "#283044",
+                  "surface-container-highest": "#2d3449",
+                  "on-error": "#690005",
+                  "secondary": "#d0bcff"
+          },
+          "borderRadius": {
+                  "DEFAULT": "0.25rem",
+                  "lg": "0.5rem",
+                  "xl": "0.75rem",
+                  "full": "9999px"
+          },
+          "spacing": {
+                  "base": "4px",
+                  "xs": "4px",
+                  "gutter": "24px",
+                  "max_width": "1440px",
+                  "sm": "8px",
+                  "margin": "32px",
+                  "xl": "40px",
+                  "lg": "24px",
+                  "md": "16px"
+          },
+          "fontFamily": {
+                  "headline-lg": ["Inter"],
+                  "body-md": ["Inter"],
+                  "display-lg": ["Inter"],
+                  "title-md": ["Inter"],
+                  "label-caps": ["Inter"],
+                  "code-md": ["JetBrains Mono"],
+                  "headline-lg-mobile": ["Inter"],
+                  "body-sm": ["Inter"]
+          },
+          "fontSize": {
+                  "headline-lg": ["32px", {"lineHeight": "40px", "letterSpacing": "-0.01em", "fontWeight": "600"}],
+                  "body-md": ["16px", {"lineHeight": "24px", "fontWeight": "400"}],
+                  "display-lg": ["48px", {"lineHeight": "56px", "letterSpacing": "-0.02em", "fontWeight": "700"}],
+                  "title-md": ["20px", {"lineHeight": "28px", "fontWeight": "600"}],
+                  "label-caps": ["12px", {"lineHeight": "16px", "letterSpacing": "0.05em", "fontWeight": "600"}],
+                  "code-md": ["14px", {"lineHeight": "22px", "fontWeight": "450"}],
+                  "headline-lg-mobile": ["24px", {"lineHeight": "32px", "fontWeight": "600"}],
+                  "body-sm": ["14px", {"lineHeight": "20px", "fontWeight": "400"}]
+          }
+        },
+      },
+    }
+  </script>
+<!-- Side Navigation Bar -->
+<aside class="h-screen w-64 fixed left-0 top-0 bg-surface-container-low/50 backdrop-blur-xl dark:bg-surface-container-low/50 border-r border-white/5 flex flex-col py-lg space-y-md z-40">
+<div class="px-lg pb-md">
+<div class="font-headline-lg text-headline-lg text-primary">VibeGuard AI</div>
+<div class="flex items-center mt-sm">
+<div class="w-8 h-8 rounded-full bg-surface-variant flex items-center justify-center mr-sm overflow-hidden">
+<img class="w-full h-full object-cover" data-alt="A professional headshot of a senior software architect, high-resolution portrait with cinematic lighting, reflecting a high-performance technical environment with deep blue and obsidian tones. The background is a blurred office with subtle server LED glows." src="https://lh3.googleusercontent.com/aida-public/AB6AXuAQad82G6y1H_BzOpXj-RRLxSJwiiOmE00HudkTkfWD4hn6m1ePl1vwyf7DHgF6Y-Ya9fsl57cn9tut7H2h70x4lxggf8_qVhVh52RPgnUHXQ1AGNX5EGTjKVaynJR9VX4xbL6MCcNsmEE-wfoN8f42iIOFA2gCC4v5Eqebq2KUy-2h4OUAg0xxptMbviC0VdU4vtYUM7HKOySiaah-3MjdaDNhHhgtUdL7msOMY9mwApvMzNKNPTFg2OUPJgNydYiiK81HyTLe_B4"/>
+</div>
+<div class="flex flex-col">
+<span class="font-label-caps text-label-caps text-on-surface">Pro Plan</span>
+</div>
+</div>
+</div>
+<nav class="flex-grow">
+<ul class="space-y-base px-sm">
+<!-- Active Tab: Scan -->
+<li>
+<a class="bg-primary-container/20 text-primary border-r-4 border-primary flex items-center px-md py-sm transition-all active:translate-x-1" href="#">
+<span class="material-symbols-outlined mr-md">radar</span>
+<span class="font-label-caps text-label-caps">Scan</span>
+</a>
+</li>
+<li>
+<a class="text-on-surface-variant hover:bg-white/5 flex items-center px-md py-sm transition-all hover:bg-white/10 active:translate-x-1" href="#">
+<span class="material-symbols-outlined mr-md">verified_user</span>
+<span class="font-label-caps text-label-caps">Audits</span>
+</a>
+</li>
+<li>
+<a class="text-on-surface-variant hover:bg-white/5 flex items-center px-md py-sm transition-all hover:bg-white/10 active:translate-x-1" href="#">
+<span class="material-symbols-outlined mr-md">neurology</span>
+<span class="font-label-caps text-label-caps">Models</span>
+</a>
+</li>
+<li>
+<a class="text-on-surface-variant hover:bg-white/5 flex items-center px-md py-sm transition-all hover:bg-white/10 active:translate-x-1" href="#">
+<span class="material-symbols-outlined mr-md">extension</span>
+<span class="font-label-caps text-label-caps">Integrations</span>
+</a>
+</li>
+</ul>
+</nav>
+<div class="px-lg space-y-md">
+<button class="w-full py-sm bg-primary-container/10 border border-primary/20 text-primary rounded-lg font-label-caps text-label-caps hover:bg-primary-container/20 transition-all">
+        Upgrade to Enterprise
+      </button>
+<ul class="space-y-base border-t border-white/5 pt-md">
+<li>
+<a class="text-on-surface-variant hover:bg-white/5 flex items-center px-md py-sm transition-all" href="#">
+<span class="material-symbols-outlined mr-md text-sm">description</span>
+<span class="font-label-caps text-label-caps uppercase">Docs</span>
+</a>
+</li>
+<li>
+<a class="text-on-surface-variant hover:bg-white/5 flex items-center px-md py-sm transition-all" href="#">
+<span class="material-symbols-outlined mr-md text-sm">help</span>
+<span class="font-label-caps text-label-caps uppercase">Help</span>
+</a>
+</li>
+</ul>
+</div>
+</aside>
+<!-- Main Canvas -->
+<main class="ml-64 min-h-screen p-margin flex flex-col items-center">
+<!-- Background Decoration -->
+<div class="fixed inset-0 pointer-events-none -z-10 overflow-hidden">
+
+</div>
+<!-- Content Header -->
+<header class="w-full max-w-5xl mb-xl text-center">
+<h1 class="font-display-lg text-display-lg text-on-surface mb-sm">New Security Scan</h1>
+<p class="font-body-md text-on-surface-variant max-w-2xl mx-auto">Upload your codebase to initiate a deep VibeGuard analysis. Our AI scans for structural vulnerabilities, logic flaws, and architectural drift.</p>
+</header>
+<!-- Layout Grid -->
+<div class="w-full max-w-5xl grid grid-cols-12 gap-lg">
+<!-- Upload Zone (Bento Primary) -->
+<section class="col-span-12 lg:col-span-8 flex flex-col space-y-lg">
+<div class="glass-panel group relative rounded-xl border-dashed border-2 border-white/10 p-xl flex flex-col items-center justify-center min-h-[400px] transition-all hover:border-primary/40 cursor-pointer" id="drop-zone">
+<input class="hidden" id="file-input" multiple="" type="file"/>
+<div class="w-20 h-20 rounded-full bg-primary/10 flex items-center justify-center mb-lg group-hover:scale-110 transition-transform duration-300">
+<span class="material-symbols-outlined text-4xl text-primary">upload_file</span>
+</div>
+<div class="text-center">
+<h2 class="font-title-md text-title-md text-on-surface mb-base">Drag &amp; Drop Your Project</h2>
+<p class="text-on-surface-variant mb-xl">Supports <span class="font-code-md text-primary">ZIP</span>, <span class="font-code-md text-primary">GitHub URL</span>, or direct folder selection.</p>
+</div>
+<div class="flex gap-md">
+<button class="px-lg py-sm bg-surface-variant/50 hover:bg-surface-variant text-on-surface rounded-lg font-label-caps text-label-caps transition-all flex items-center" onclick="document.getElementById('file-input').click()">
+<span class="material-symbols-outlined mr-sm text-sm">folder_open</span> Browse Files
+            </button>
+<button class="px-lg py-sm bg-surface-variant/50 hover:bg-surface-variant text-on-surface rounded-lg font-label-caps text-label-caps transition-all flex items-center">
+<span class="material-symbols-outlined mr-sm text-sm">link</span> Import GitHub
+            </button>
+</div>
+</div>
+<!-- Selected Project Stats (Visible only after "selection") -->
+<div class="glass-panel p-lg rounded-xl flex flex-col md:flex-row items-center justify-between opacity-50 pointer-events-none transition-all duration-500" id="project-meta">
+<div class="flex flex-col space-y-base mb-md md:mb-0">
+<div class="flex items-center gap-sm">
+<span class="material-symbols-outlined text-primary" style="font-variation-settings: 'FILL' 1;">package_2</span>
+<span class="font-title-md text-title-md" id="meta-name">VibeGuard-Client-v1.zip</span>
+</div>
+<div class="flex gap-md text-on-surface-variant font-label-caps text-label-caps">
+<span>Files: <b class="text-on-surface" id="meta-files">--</b></span>
+<span>Lines: <b class="text-on-surface" id="meta-loc">--</b></span>
+<span>Language: <b class="text-on-surface" id="meta-lang">--</b></span>
+</div>
+</div>
+<div class="flex items-center gap-xl">
+<div class="text-right">
+<p class="font-label-caps text-label-caps text-on-surface-variant uppercase mb-xs">Analysis Time</p>
+<p class="font-title-md text-title-md text-primary" id="meta-time">--</p>
+</div>
+<button class="px-xl py-md bg-primary hover:bg-primary-container text-on-primary font-bold rounded-lg shadow-[0_0_20px_rgba(59,130,246,0.3)] hover:scale-[1.02] active:scale-95 transition-all" id="start-btn">
+              START ANALYSIS
+            </button>
+</div>
+</div>
+</section>
+<!-- Sidebar Column -->
+<aside class="col-span-12 lg:col-span-4 space-y-lg">
+<!-- Getting Started Card -->
+<div class="glass-panel p-lg rounded-xl overflow-hidden relative">
+<div class="absolute top-0 right-0 -mr-8 -mt-8 w-24 h-24 bg-primary/10 blur-3xl rounded-full"></div>
+<h3 class="font-title-md text-title-md text-on-surface mb-md">Getting Started</h3>
+<ul class="space-y-md">
+<li class="flex items-start gap-md">
+<span class="w-6 h-6 rounded-full bg-primary/20 text-primary text-xs flex items-center justify-center shrink-0 mt-xs">1</span>
+<p class="text-body-sm text-on-surface-variant">Compress your local project folder into a <b class="text-on-surface">.zip</b> file for the fastest upload speeds.</p>
+</li>
+<li class="flex items-start gap-md">
+<span class="w-6 h-6 rounded-full bg-primary/20 text-primary text-xs flex items-center justify-center shrink-0 mt-xs">2</span>
+<p class="text-body-sm text-on-surface-variant">VibeGuard will automatically detect the entry points and major dependencies.</p>
+</li>
+<li class="flex items-start gap-md">
+<span class="w-6 h-6 rounded-full bg-primary/20 text-primary text-xs flex items-center justify-center shrink-0 mt-xs">3</span>
+<p class="text-body-sm text-on-surface-variant">Review the generated <b class="text-on-surface">VibeScore™</b> and remediation roadmap in minutes.</p>
+</li>
+</ul>
+</div>
+<!-- Recent Scans Card -->
+<div class="glass-panel p-lg rounded-xl">
+<div class="flex justify-between items-center mb-md">
+<h3 class="font-title-md text-title-md text-on-surface">Recent Scans</h3>
+<a class="text-primary font-label-caps text-label-caps hover:underline" href="#">View All</a>
+</div>
+<div class="space-y-md">
+<!-- Scan Item -->
+<div class="flex items-center justify-between group cursor-pointer p-sm rounded hover:bg-white/5 transition-all">
+<div class="flex items-center gap-md">
+<div class="w-10 h-10 rounded bg-surface-container-high flex items-center justify-center">
+<span class="material-symbols-outlined text-on-surface-variant">code</span>
+</div>
+<div>
+<p class="text-body-sm text-on-surface font-semibold">nebula-core-service</p>
+<p class="text-[10px] text-on-surface-variant uppercase tracking-wider">2 hours ago • 92% Vibe</p>
+</div>
+</div>
+<span class="material-symbols-outlined text-on-surface-variant opacity-0 group-hover:opacity-100 transition-opacity">chevron_right</span>
+</div>
+<!-- Scan Item -->
+<div class="flex items-center justify-between group cursor-pointer p-sm rounded hover:bg-white/5 transition-all">
+<div class="flex items-center gap-md">
+<div class="w-10 h-10 rounded bg-surface-container-high flex items-center justify-center">
+<span class="material-symbols-outlined text-on-surface-variant">terminal</span>
+</div>
+<div>
+<p class="text-body-sm text-on-surface font-semibold">auth-gateway-py</p>
+<p class="text-[10px] text-on-surface-variant uppercase tracking-wider">Yesterday • 78% Vibe</p>
+</div>
+</div>
+<span class="material-symbols-outlined text-on-surface-variant opacity-0 group-hover:opacity-100 transition-opacity">chevron_right</span>
+</div>
+</div>
+</div>
+<!-- Quick Insight Image -->
+<div class="glass-panel p-base rounded-xl aspect-video overflow-hidden group">
+<div class="w-full h-full relative">
+<div class="absolute inset-0 bg-gradient-to-t from-background to-transparent z-10"></div>
+<img class="w-full h-full object-cover grayscale group-hover:grayscale-0 transition-all duration-700" data-alt="A highly detailed 3D visualization of a complex neural network codebase structure, with glowing nodes representing files and ethereal blue lines representing data flow. The style is futuristic cyberpunk minimalism, utilizing obsidian surfaces, glass-like textures, and vibrant electric blue energy pulses. High-end architectural rendering quality." src="https://lh3.googleusercontent.com/aida-public/AB6AXuAJdanfdwrs7CV6aiG4HOxkz2MssbYnKakOKmIwzMzzxP31w76zfcLCGfiQG-xLSyF9E1mFHuEmqgemlLYtgSbNnPqMkR--eU6sF5DUI3nu8QS-ASC-61PKEbeVra9YOkUjmpdcLuK57uSuLcytATpENjOWnd_CfxUb_et8y3n9OEJMdXogBsbve9NhX7uHEQH5RQ_vitCqO4eryo0X_PQkS0rcC61sDYQo5m0YEXMghNOoKy7l83GIR4FryhBmqdAPbQRHdlfjgKM"/>
+<div class="absolute bottom-md left-md z-20">
+<p class="font-label-caps text-label-caps text-primary">Pro Tip</p>
+<p class="text-body-sm text-on-surface">Enable "Continuous Monitoring" in settings.</p>
+</div>
+</div>
+</div>
+</aside>
+</div>
+<!-- Footer -->
+<footer class="mt-auto w-full py-xl border-t border-white/10">
+<div class="max-w-5xl mx-auto flex flex-col md:flex-row justify-between items-center gap-md px-gutter">
+<div class="font-title-md text-title-md text-on-surface">VibeGuard</div>
+<div class="flex gap-lg font-body-sm text-body-sm text-on-surface-variant">
+<a class="hover:text-tertiary transition-colors" href="#">Product</a>
+<a class="hover:text-tertiary transition-colors" href="#">Pricing</a>
+<a class="hover:text-tertiary transition-colors" href="#">Privacy</a>
+<a class="hover:text-tertiary transition-colors" href="#">Security</a>
+</div>
+<div class="font-body-sm text-body-sm text-on-surface-variant">
+          © 2024 VibeGuard AI. Engineered for performance.
+        </div>
+</div>
+</footer>
+</main>
+<script>
+    const dropZone = document.getElementById('drop-zone');
+    const projectMeta = document.getElementById('project-meta');
+    const startBtn = document.getElementById('start-btn');
+    
+    const metaName = document.getElementById('meta-name');
+    const metaFiles = document.getElementById('meta-files');
+    const metaLoc = document.getElementById('meta-loc');
+    const metaLang = document.getElementById('meta-lang');
+    const metaTime = document.getElementById('meta-time');
+
+    // Drag and Drop Visual Feedback
+    ['dragenter', 'dragover'].forEach(eventName => {
+      dropZone.addEventListener(eventName, (e) => {
+        e.preventDefault();
+        dropZone.classList.add('drag-active');
+      }, false);
+    });
+
+    ['dragleave', 'drop'].forEach(eventName => {
+      dropZone.addEventListener(eventName, (e) => {
+        e.preventDefault();
+        dropZone.classList.remove('drag-active');
+      }, false);
+    });
+
+    dropZone.addEventListener('drop', (e) => {
+      const dt = e.dataTransfer;
+      const files = dt.files;
+      handleFiles(files);
+    });
+
+    document.getElementById('file-input').addEventListener('change', (e) => {
+      handleFiles(e.target.files);
+    });
+
+    function handleFiles(files) {
+      if (files.length > 0) {
+        // Mock selection logic
+        const file = files[0];
+        projectMeta.classList.remove('opacity-50', 'pointer-events-none');
+        projectMeta.classList.add('glass-panel-elevated');
+        
+        metaName.textContent = file.name;
+        metaFiles.textContent = Math.floor(Math.random() * 200) + 50;
+        metaLoc.textContent = (Math.random() * 45 + 5).toFixed(1) + "k";
+        metaLang.textContent = "TypeScript / React";
+        metaTime.textContent = "~2m 45s";
+
+        // Subtle animation for entry
+        projectMeta.animate([
+          { transform: 'translateY(10px)', opacity: 0 },
+          { transform: 'translateY(0)', opacity: 1 }
+        ], {
+          duration: 400,
+          easing: 'ease-out'
+        });
+      }
+    }
+
+    startBtn.addEventListener('click', () => {
+      startBtn.innerHTML = '<span class="material-symbols-outlined animate-spin">sync</span> ANALYZING...';
+      startBtn.classList.replace('bg-primary', 'bg-tertiary-container');
+      
+      setTimeout(() => {
+        alert("Deep Analysis Initialized. Check the Dashboard for real-time telemetry.");
+      }, 800);
+    });
+  </script>
+</body></html>
